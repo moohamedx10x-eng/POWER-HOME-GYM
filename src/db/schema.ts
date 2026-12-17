@@ -60,6 +60,8 @@ export const membershipPlans = pgTable("membership_plans", {
   name: text("name").notNull(),
   duration: text("duration").notNull(),
   price: integer("price").notNull(),
+  oldPrice: integer("old_price"),
+  showDiscount: boolean("show_discount").notNull().default(false),
   description: text("description").notNull().default(""),
   features: jsonb("features").$type<string[]>().notNull().default([]),
   whatsappUrl: text("whatsapp_url").notNull().default(""),

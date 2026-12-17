@@ -133,49 +133,55 @@ export function CrudManager({ cfg }: { cfg: CrudConfig }) {
             {items.map((it, i) => {
               const s = cfg.summary(it);
               return (
-                <li
+                             <li
                   key={it.id}
                   className={cn(
-                    "flex flex-wrap items-center gap-4 rounded-2xl border bg-graphite p-4 transition-opacity sm:flex-nowrap",
+                    "flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-graphite p-3.5 transition-opacity",
                     it.visible ? "border-white/10" : "border-white/5 opacity-60",
                   )}
                 >
-                  <span dir="ltr" className="font-num w-7 shrink-0 text-sm font-bold text-mute">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {s.image !== undefined && (
-                    <div className="size-14 shrink-0 overflow-hidden rounded-lg bg-charcoal">
-                      {s.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={s.image} alt="" className="size-full object-cover" />
-                      ) : null}
+                  <div className="flex min-w-0 flex-1 items-center gap-3 basis-64">
+                    <span dir="ltr" className="font-num w-6 shrink-0 text-xs font-bold text-mute">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {s.image !== undefined && (
+                      <div className="size-12 shrink-0 overflow-hidden rounded-lg bg-charcoal">
+                        {s.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={s.image} alt="" className="size-full object-cover" />
+                        ) : null}
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-heading text-sm font-semibold">{s.title}</p>
+                      {s.subtitle && <p className="truncate text-xs text-soft">{s.subtitle}</p>}
                     </div>
-                  )}
-                  <div className="min-w-0 flex-1 basis-40">
-                    <p className="truncate font-heading font-semibold">{s.title}</p>
-                    {s.subtitle && <p className="truncate text-sm text-soft">{s.subtitle}</p>}
                   </div>
-                  <span className={cn("rounded-full px-3 py-1 text-xs font-bold", it.visible ? "bg-emerald-500/15 text-emerald-300" : "bg-white/10 text-mute")}>
-                    {it.visible ? "ظاهر" : "مخفي"}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <IconBtn label="تحريك للأعلى (أقرب لليمين/البداية)" onClick={() => move(i, -1)} disabled={i === 0}>
-                      <ArrowUp className="size-4" />
-                    </IconBtn>
-                    <IconBtn label="تحريك للأسفل" onClick={() => move(i, 1)} disabled={i === items.length - 1}>
-                      <ArrowDown className="size-4" />
-                    </IconBtn>
-                    <IconBtn label={it.visible ? "إخفاء" : "إظهار"} onClick={() => toggle(it)}>
-                      {it.visible ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
-                    </IconBtn>
-                    <IconBtn label="تعديل" onClick={() => setEditing({ id: it.id, values: { ...it } })}>
-                      <Pencil className="size-4" />
-                    </IconBtn>
-                    <IconBtn label="حذف" danger onClick={() => setConfirm(it)}>
-                      <Trash2 className="size-4" />
-                    </IconBtn>
+
+                  <div className="flex shrink-0 items-center gap-2 ms-auto">
+                    <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-bold", it.visible ? "bg-emerald-500/15 text-emerald-300" : "bg-white/10 text-mute")}>
+                      {it.visible ? "ظاهر" : "مخفي"}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <IconBtn label="تحريك للأعلى" onClick={() => move(i, -1)} disabled={i === 0}>
+                        <ArrowUp className="size-3.5" />
+                      </IconBtn>
+                      <IconBtn label="تحريك للأسفل" onClick={() => move(i, 1)} disabled={i === items.length - 1}>
+                        <ArrowDown className="size-3.5" />
+                      </IconBtn>
+                      <IconBtn label={it.visible ? "إخفاء" : "إظهار"} onClick={() => toggle(it)}>
+                        {it.visible ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
+                      </IconBtn>
+                      <IconBtn label="تعديل" onClick={() => setEditing({ id: it.id, values: { ...it } })}>
+                        <Pencil className="size-3.5" />
+                      </IconBtn>
+                      <IconBtn label="حذف" danger onClick={() => setConfirm(it)}>
+                        <Trash2 className="size-3.5" />
+                      </IconBtn>
+                    </div>
                   </div>
                 </li>
+
               );
             })}
           </ul>
@@ -242,8 +248,8 @@ function IconBtn({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className={cn(
-        "grid size-10 place-items-center rounded-lg border border-white/10 transition-colors disabled:opacity-30",
+           className={cn(
+        "grid size-8 place-items-center rounded-lg border border-white/10 transition-colors disabled:opacity-30",
         danger ? "text-red-300 hover:bg-red-500/15" : "text-white hover:border-orange hover:text-orange",
       )}
     >

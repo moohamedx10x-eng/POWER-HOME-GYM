@@ -177,7 +177,6 @@ function PreviewDrawer({ onClose }: { onClose: () => void }) {
     </aside>
   );
 }
-
 function Shell({ username }: { username: string }) {
   const router = useRouter();
   const [tab, setTab] = useState("club");
@@ -190,9 +189,9 @@ function Shell({ username }: { username: string }) {
   };
 
   return (
-    <div className="min-h-screen bg-charcoal">
+    <div className="min-h-screen overflow-x-hidden bg-charcoal">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-charcoal/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-4">
             <Logo name="Power Home Gym & Fitness" />
             <span className="hidden rounded-full border border-orange/40 px-3 py-1 text-xs font-bold text-orange sm:inline">لوحة التحكم</span>
@@ -216,7 +215,7 @@ function Shell({ username }: { username: string }) {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-[1500px] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[17rem_1fr] lg:gap-10 lg:py-10">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[14.5rem_1fr] lg:gap-6 lg:py-8">
         <nav aria-label="أقسام لوحة التحكم" className="lg:sticky lg:top-24 lg:self-start">
           {/* mobile: scrollable pills */}
           <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden">

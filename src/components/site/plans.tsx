@@ -5,21 +5,29 @@ import { Reveal } from "@/components/ui/reveal";
 import { buildWhatsAppLink, cn, formatPrice, planMessage } from "@/lib/format";
 import type { Plan } from "@/lib/data";
 
+type PlanWithOffer = Plan & {
+  oldPrice?: number | null;
+  showDiscount?: boolean;
+};
+
 const SHELL = [
-  // 0 — simple & clear
   "border border-white/15 bg-transparent hover:border-white/40",
-  // 1 — balanced
   "border border-white/10 bg-graphite-2 hover:border-orange/50",
-  // 2 — detailed (orange top bar)
   "overflow-hidden border border-white/10 bg-graphite hover:border-orange/50",
-  // 3 — split / diagonal
   "overflow-hidden border border-white/10 bg-graphite-2 hover:border-orange/50",
 ] as const;
 
-function PlanCard({ plan, index, whatsappUrl }: { plan: Plan; index: number; whatsappUrl: string }) {
+function calcDiscount(price: number, oldPrice?: number | null): number | null {
+  if (!oldPrice || oldPrice <= price) return null;
+  const pct = Math.round(((oldPrice - price) / oldPrice) * 100);
+  return pct > 0 ? pct : null;
+}
+
+function PlanCard({ plan, index, whatsappUrl }: { plan: PlanWithOffer; index: number; whatsappUrl: string }) {
   const featured = plan.featured;
   const v = Math.min(index, 3);
   const link = buildWhatsAppLink(plan.whatsappUrl || whatsappUrl, planMessage(plan.name, plan.price));
+  const pct = plan.showDiscount ? calcDiscount(plan.price, plan.oldPrice) : null;
 
   return (
     <article
@@ -44,29 +52,46 @@ function PlanCard({ plan, index, whatsappUrl }: { plan: Plan; index: number; wha
           <p className="text-sm font-medium text-soft">{plan.duration}</p>
           <h3 className="mt-1 font-heading text-2xl font-bold text-white">{plan.name}</h3>
         </div>
-        {featured ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1.5 text-xs font-bold text-charcoal">
-            <Crown className="size-3.5" aria-hidden />
-            الأبرز
-          </span>
-        ) : (
-          <span dir="ltr" className="font-num text-sm font-bold text-mute">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        )}
+        <div className="flex flex-col items-end gap-1.5">
+          {featured ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-xs font-bold text-charcoal">
+              <Crown className="size-3.5" aria-hidden />
+              الأبرز
+            </span>
+          ) : (
+            <span dir="ltr" className="font-num text-sm font-bold text-mute">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          )}
+          {pct !== null && (
+            <span className="rounded-full border border-orange/50 bg-orange/15 px-2.5 py-0.5 text-xs font-extrabold text-orange">
+              خصم <span className="font-num">{pct}%</span>
+            </span>
+          )}
+        </div>
       </header>
 
-      <div className="relative mt-8 flex items-baseline gap-2" dir="rtl">
-        <span
-          dir="ltr"
-          className={cn(
-            "font-num font-extrabold leading-none tracking-tight",
-            featured ? "text-[3.4rem] text-orange sm:text-[3.8rem]" : "text-[2.8rem] text-white sm:text-[3.2rem]",
-          )}
-        >
-          {formatPrice(plan.price)}
-        </span>
-        <span className="text-base font-semibold text-soft">ر.ي</span>
+      <div className="relative mt-7">
+        {plan.showDiscount && plan.oldPrice && plan.oldPrice > plan.price && (
+          <p className="mb-1 text-sm text-mute" dir="rtl">
+            بدلاً من{" "}
+            <span dir="ltr" className="font-num font-semibold line-through decoration-orange decoration-2">
+              {formatPrice(plan.oldPrice)} ر.ي
+            </span>
+          </p>
+        )}
+        <div className="flex items-baseline gap-2" dir="rtl">
+          <span
+            dir="ltr"
+            className={cn(
+              "font-num font-extrabold leading-none tracking-tight",
+              featured ? "text-[3.4rem] text-orange sm:text-[3.8rem]" : "text-[2.8rem] text-white sm:text-[3.2rem]",
+            )}
+          >
+            {formatPrice(plan.price)}
+          </span>
+          <span className="text-base font-semibold text-soft">ر.ي</span>
+        </div>
       </div>
 
       {plan.description && <p className="mt-3 text-sm text-soft">{plan.description}</p>}
@@ -102,7 +127,7 @@ function PlanCard({ plan, index, whatsappUrl }: { plan: Plan; index: number; wha
   );
 }
 
-export function Plans({ plans, whatsappUrl }: { plans: Plan[]; whatsappUrl: string }) {
+export function Plans({ plans, whatsappUrl }: { plans: PlanWithOffer[]; whatsappUrl: string }) {
   const fitsRow = plans.length <= 5;
   return (
     <section id="plans" className="section overflow-hidden bg-ink">

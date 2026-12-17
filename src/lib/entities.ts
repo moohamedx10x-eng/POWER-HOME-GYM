@@ -36,6 +36,8 @@ export const entityConfigs = {
       name: req(80),
       duration: req(80),
       price: z.number().int().min(0).max(100_000_000),
+      oldPrice: z.number().int().min(0).max(100_000_000).nullable().optional(),
+      showDiscount: z.boolean().optional(),
       description: z.string().trim().max(400),
       features: z.array(z.string().trim().min(1).max(240)).max(15),
       whatsappUrl: httpsUrlOrEmpty,

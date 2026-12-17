@@ -61,17 +61,19 @@ const CRUD: Record<string, CrudConfig> = {
     ],
     summary: (i) => ({ title: str(i.title), subtitle: str(i.description), image: str(i.imageUrl) }),
   },
-  plans: {
+   plans: {
     entity: "plans",
     title: "الاشتراكات والباقات",
     singular: "باقة",
     hint: "الباقة الأولى تظهر أقصى اليمين والأخيرة أقصى اليسار (اتجاه RTL).",
     emptyText: "لم تُضف باقات بعد.",
-    defaults: { name: "", duration: "", price: 0, description: "", features: [], whatsappUrl: "", featured: false, visible: true },
+    defaults: { name: "", duration: "", price: 0, oldPrice: null, showDiscount: false, description: "", features: [], whatsappUrl: "", featured: false, visible: true },
     fields: [
       { name: "name", label: "اسم الباقة", type: "text" },
       { name: "duration", label: "المدة", type: "text", placeholder: "مثال: شهر واحد" },
-      { name: "price", label: "السعر (ر.ي)", type: "number" },
+      { name: "price", label: "السعر الحالي (ر.ي)", type: "number" },
+      { name: "oldPrice", label: "السعر السابق قبل الخصم (اختياري)", type: "number", nullable: true },
+      { name: "showDiscount", label: "تفعيل عرض السعر السابق ونسبة الخصم", type: "toggle" },
       { name: "description", label: "الوصف", type: "text" },
       { name: "features", label: "المميزات", type: "list", help: "ميزة في كل سطر." },
       {

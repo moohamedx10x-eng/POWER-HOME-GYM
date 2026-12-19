@@ -109,20 +109,35 @@ export function Contact({ club }: { club: Settings["club"] }) {
             </div>
           </Reveal>
 
-          {/* أيقونة إنستغرام فقط بدون نص الحساب */}
-          {club.instagramUrl && (
+                   {/* أيقونات التواصل الاجتماعي (إنستغرام وفيسبوك) */}
+          {(club.instagramUrl || club.facebookUrl) && (
             <Reveal delay={0.32}>
               <div className="mt-6 flex items-center gap-3">
                 <span className="text-xs font-medium text-mute">تابعنا على</span>
-                <a
-                  href={club.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="حساب النادي على إنستغرام"
-                  className="grid size-11 place-items-center rounded-xl border border-white/15 bg-graphite/80 text-white transition-all hover:border-orange hover:bg-orange hover:text-charcoal"
-                >
-                  <InstagramIcon className="size-5" />
-                </a>
+                {club.instagramUrl && (
+                  <a
+                    href={club.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="حساب النادي على إنستغرام"
+                    className="grid size-11 place-items-center rounded-xl border border-white/15 bg-graphite/80 text-white transition-all hover:border-orange hover:bg-orange hover:text-charcoal"
+                  >
+                    <InstagramIcon className="size-5" />
+                  </a>
+                )}
+                {club.facebookUrl && (
+                  <a
+                    href={club.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="صفحة النادي على فيسبوك"
+                    className="grid size-11 place-items-center rounded-xl border border-white/15 bg-graphite/80 text-white transition-all hover:border-orange hover:bg-orange hover:text-charcoal"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden>
+                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                    </svg>
+                  </a>
+                )}
               </div>
             </Reveal>
           )}

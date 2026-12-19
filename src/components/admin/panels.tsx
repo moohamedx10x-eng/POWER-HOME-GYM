@@ -30,6 +30,7 @@ export const SETTINGS_FORMS: Record<SettingsKey, { title: string; hint: string; 
       { group: "التواصل", name: "phone", label: "رقم الهاتف", type: "text", ltr: true },
       { group: "التواصل", name: "whatsappUrl", label: "رابط واتساب", type: "text", ltr: true, help: "مثال: https://wa.me/967779662255" },
       { group: "التواصل", name: "instagramUrl", label: "رابط إنستغرام", type: "text", ltr: true },
+      { group: "التواصل", name: "facebookUrl", label: "رابط فيسبوك", type: "text", ltr: true },
     ],
   },
   branding: {
